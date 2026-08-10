@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Olla con tapa y vapor: el logo de "Let Me Coock". Solo vectores, sin PNG. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Vapor -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M46,26 h3 v10 h-3 z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M53,22 h3 v14 h-3 z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M60,26 h3 v10 h-3 z" />
+
+    <!-- Perilla de la tapa -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M50.5,38 h8 v6 h-8 z" />
+
+    <!-- Tapa -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M26,44 h56 v7 h-56 z" />
+
+    <!-- Asas -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M20,55 h8 v7 h-8 z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M80,55 h8 v7 h-8 z" />
+
+    <!-- Cuerpo de la olla -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M29,54 L79,54 L75,84 C74.5,87.5 72,89 69,89 L39,89 C36,89 33.5,87.5 33,84 Z" />
+</vector>
