@@ -23,7 +23,6 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -104,10 +103,11 @@ fun FeedScreen(
     var searchQuery by rememberSaveable { mutableStateOf("") }
     var showShortReadsOnly by rememberSaveable { mutableStateOf(false) }
 
-    // TEST B of the controlled experiment: remember + mutableStateOf.
-    // It is declared in the same scope that reads the search and the filter, so changing
-    // either control runs this line again.
-    var applauseCount by remember { mutableStateOf(0) }
+    // TEST C, and the version that stays: rememberSaveable + mutableStateOf.
+    // remember survived recomposition but not the recreation of the Activity, because the
+    // whole composition is discarded when it rotates. A counter is small interface state
+    // that the person should not lose, so it belongs in rememberSaveable like the other three.
+    var applauseCount by rememberSaveable { mutableStateOf(0) }
 
     val visibleArticles = articles.filter { article ->
         val matchesTab = when (selectedTab) {
