@@ -18,6 +18,7 @@ const val ACTION_TEXT = "Write"
 const val SEARCH_PLACEHOLDER = "Search by title or author"
 const val SHORT_READS_LABEL = "Short reads only"
 const val SHORT_READS_THRESHOLD = 5
+const val APPLAUSE_ACTION = "Applaud"
 
 // Shown instead of the articles when every filter combined leaves nothing
 const val EMPTY_TITLE = "No articles found"

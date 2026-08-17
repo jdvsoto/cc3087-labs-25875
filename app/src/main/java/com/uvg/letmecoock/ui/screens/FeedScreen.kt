@@ -19,6 +19,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -33,6 +34,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.uvg.letmecoock.data.ACTION_TEXT
 import com.uvg.letmecoock.data.APP_LOGO_INITIAL
+import com.uvg.letmecoock.data.APPLAUSE_ACTION
 import com.uvg.letmecoock.data.APP_NAME
 import com.uvg.letmecoock.data.EMPTY_SUGGESTION
 import com.uvg.letmecoock.data.EMPTY_TITLE
@@ -100,6 +102,11 @@ fun FeedScreen(
     var selectedTab by rememberSaveable { mutableStateOf(initialTab) }
     var searchQuery by rememberSaveable { mutableStateOf("") }
     var showShortReadsOnly by rememberSaveable { mutableStateOf(false) }
+
+    // TEST A of the controlled experiment: an ordinary local variable.
+    // It is declared in the same scope that reads the search and the filter, so changing
+    // either control runs this line again.
+    var applauseCount = 0
 
     val visibleArticles = articles.filter { article ->
         val matchesTab = when (selectedTab) {
@@ -187,6 +194,12 @@ fun FeedScreen(
                 fontSize = 14.sp,
                 color = SUBDUED_TEXT_COLOR
             )
+            TextButton(onClick = { applauseCount++ }) {
+                Text(
+                    text = "$APPLAUSE_ACTION · $applauseCount",
+                    fontSize = 14.sp
+                )
+            }
         }
 
         Divider()
