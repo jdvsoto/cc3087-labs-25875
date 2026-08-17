@@ -19,25 +19,25 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-private val ColorLogo = Color(0xFFD94F04)
-private val ColorAvatarUsuario = Color(0xFF2E6F4E)
-private val ColorTextoPrincipal = Color(0xFF242424)
-private val ColorTextoTenue = Color(0xFF6B6B6B)
-private val ColorBlanco = Color(0xFFFFFFFF)
+private val LOGO_COLOR = Color(0xFFD94F04)
+private val USER_AVATAR_COLOR = Color(0xFF2E6F4E)
+private val PRIMARY_TEXT_COLOR = Color(0xFF242424)
+private val SECONDARY_TEXT_COLOR = Color(0xFF6B6B6B)
+private val WHITE_COLOR = Color(0xFFFFFFFF)
 
 /**
- * Barra superior de la publicacion.
+ * Top bar of the publication.
  *
- * Arrangement.SpaceBetween es lo que empuja el contenido hacia AMBOS extremos:
- * a la izquierda el logo con su inicial y el nombre; a la derecha la accion y el avatar.
+ * Arrangement.SpaceBetween pushes content to BOTH ends:
+ * left side: logo with initial and name; right side: action and avatar.
  *
- * Ningun texto esta escrito adentro: los tres llegan por parametro.
+ * No text is written inside: all three come as parameters.
  */
 @Composable
-fun BarraSuperior(
-    nombrePublicacion: String,
-    inicialLogo: String,
-    textoAccion: String,
+fun TopBar(
+    publicationName: String,
+    logoInitial: String,
+    actionText: String,
     modifier: Modifier = Modifier
 ) {
     Row(
@@ -47,7 +47,7 @@ fun BarraSuperior(
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
-        // Extremo izquierdo: logo + nombre de la publicacion.
+        // Left end: logo + publication name.
         Row(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically
@@ -56,39 +56,39 @@ fun BarraSuperior(
                 modifier = Modifier
                     .size(32.dp)
                     .clip(RoundedCornerShape(8.dp))
-                    .background(ColorLogo),
+                    .background(LOGO_COLOR),
                 contentAlignment = Alignment.Center
             ) {
                 Text(
-                    text = inicialLogo,
+                    text = logoInitial,
                     fontSize = 16.sp,
                     fontWeight = FontWeight.Bold,
-                    color = ColorBlanco
+                    color = WHITE_COLOR
                 )
             }
             Text(
-                text = nombrePublicacion,
+                text = publicationName,
                 fontSize = 16.sp,
                 fontWeight = FontWeight.SemiBold,
-                color = ColorTextoPrincipal
+                color = PRIMARY_TEXT_COLOR
             )
         }
 
-        // Extremo derecho: accion de escribir + avatar circular del usuario.
+        // Right end: write action + circular user avatar.
         Row(
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = textoAccion,
+                text = actionText,
                 fontSize = 14.sp,
-                color = ColorTextoTenue
+                color = SECONDARY_TEXT_COLOR
             )
             Box(
                 modifier = Modifier
                     .size(28.dp)
                     .clip(CircleShape)
-                    .background(ColorAvatarUsuario)
+                    .background(USER_AVATAR_COLOR)
             )
         }
     }

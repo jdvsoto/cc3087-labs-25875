@@ -9,20 +9,20 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
-private val ColorSeparador = Color(0xFFE6E6E6)
+private val DIVIDER_COLOR = Color(0xFFE6E6E6)
 
 /**
- * Linea separadora: un Box de 1 dp de alto con color de fondo.
- * No es un componente especial, es una caja delgada.
+ * Separator line: a thin Box with background color.
+ * Not a special component, just a thin box.
  *
- * El modifier recibido se aplica al unico contenedor (el mas externo) y a ningun otro lugar.
+ * The received modifier applies to the single container (the outermost) and nowhere else.
  */
 @Composable
-fun Separador(modifier: Modifier = Modifier) {
+fun Divider(modifier: Modifier = Modifier) {
     Box(
         modifier = modifier
             .fillMaxWidth()
             .height(1.dp)
-            .background(ColorSeparador)
+            .background(DIVIDER_COLOR)
     )
 }
