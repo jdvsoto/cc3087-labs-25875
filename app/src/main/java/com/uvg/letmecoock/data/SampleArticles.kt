@@ -14,6 +14,15 @@ const val APP_NAME = "Let Me Coock"
 const val APP_LOGO_INITIAL = "L"
 const val ACTION_TEXT = "Write"
 
+// Feed controls
+const val SEARCH_PLACEHOLDER = "Search by title or author"
+const val SHORT_READS_LABEL = "Short reads only"
+const val SHORT_READS_THRESHOLD = 5
+
+// Shown instead of the articles when every filter combined leaves nothing
+const val EMPTY_TITLE = "No articles found"
+const val EMPTY_SUGGESTION = "Change the tab, the search or the filter."
+
 // Tabs. "For you" is the absence of a tab filter: it accepts every article.
 const val TAB_FOR_YOU = "For you"
 const val TAB_FOLLOWING = "Following"
