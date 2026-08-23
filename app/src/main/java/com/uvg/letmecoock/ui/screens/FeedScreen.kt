@@ -118,15 +118,55 @@ fun FeedScreen(
 
         // An empty search discards nothing; partial match on title or author, ignoring case.
         val matchesSearch = searchQuery.isBlank() ||
-            article.title.contains(searchQuery, ignoreCase = true) ||
-            article.author.contains(searchQuery, ignoreCase = true)
+                article.title.contains(searchQuery, ignoreCase = true) ||
+                article.author.contains(searchQuery, ignoreCase = true)
 
         // Switched off the filter discards nothing; switched on it accepts five minutes or less.
         val matchesLength = !showShortReadsOnly ||
-            article.readingMinutes <= SHORT_READS_THRESHOLD
+                article.readingMinutes <= SHORT_READS_THRESHOLD
 
         matchesTab && matchesSearch && matchesLength
     }
+    FeedContent(
+        visibleArticles = visibleArticles,
+        publicationName = publicationName,
+        logoInitial = logoInitial,
+        actionText = actionText,
+        tabs = tabs,
+        searchQuery = searchQuery,
+        onSearchQueryChange = { searchQuery = it },
+        showShortReadsOnly = showShortReadsOnly,
+        onShortReadsOnlyChange = { showShortReadsOnly = it },
+        selectedTab = selectedTab,
+        onTabSelected = { selectedTab = it },
+        applauseCount = applauseCount,
+        onApplaud = { applauseCount++ },
+        modifier = modifier
+    )
+}
+
+/**
+ * Stateless content: it only reads the values it receives and reports events through
+ * callbacks. It never remembers anything itself, so FeedScreen is the single owner of
+ * every value shown here.
+ */
+@Composable
+fun FeedContent(
+    visibleArticles: List<Article>,
+    publicationName: String,
+    logoInitial: String,
+    actionText: String,
+    tabs: List<String>,
+    searchQuery: String,
+    onSearchQueryChange: (String) -> Unit,
+    showShortReadsOnly: Boolean,
+    onShortReadsOnlyChange: (Boolean) -> Unit,
+    selectedTab: String,
+    onTabSelected: (String) -> Unit,
+    applauseCount: Int,
+    onApplaud: () -> Unit,
+    modifier: Modifier = Modifier
+) {
     val resultCount = visibleArticles.size
 
     Column(
@@ -136,7 +176,8 @@ fun FeedScreen(
             // The controls plus the articles no longer fit on one screen in landscape,
             // which is exactly the orientation the rotation test needs to be readable in.
             .verticalScroll(rememberScrollState())
-    ) {
+    )
+    {
         TopBar(
             publicationName = publicationName,
             logoInitial = logoInitial,
@@ -149,7 +190,7 @@ fun FeedScreen(
         TabBar(
             tabs = tabs,
             selectedTab = selectedTab,
-            onTabSelected = { tab -> selectedTab = tab },
+            onTabSelected = onTabSelected,
             modifier = Modifier.padding(horizontal = 16.dp)
         )
 
@@ -157,7 +198,7 @@ fun FeedScreen(
 
         OutlinedTextField(
             value = searchQuery,
-            onValueChange = { newQuery -> searchQuery = newQuery },
+            onValueChange = onSearchQueryChange,
             label = { Text(SEARCH_PLACEHOLDER) },
             singleLine = true,
             modifier = Modifier
@@ -174,7 +215,7 @@ fun FeedScreen(
         ) {
             Switch(
                 checked = showShortReadsOnly,
-                onCheckedChange = { isChecked -> showShortReadsOnly = isChecked }
+                onCheckedChange = onShortReadsOnlyChange
             )
             Text(
                 text = SHORT_READS_LABEL,
@@ -195,7 +236,7 @@ fun FeedScreen(
                 fontSize = 14.sp,
                 color = SUBDUED_TEXT_COLOR
             )
-            TextButton(onClick = { applauseCount++ }) {
+            TextButton(onClick = onApplaud) {
                 Text(
                     text = "$APPLAUSE_ACTION · $applauseCount",
                     fontSize = 14.sp
@@ -251,6 +292,50 @@ fun FeedScreenPreview() {
             actionText = ACTION_TEXT,
             tabs = TABS,
             initialTab = INITIAL_TAB
+        )
+    }
+}
+
+@Preview(showBackground = true, showSystemUi = true)
+@Composable
+fun FeedContentWithResultsPreview() {
+    LetMeCoockTheme(dynamicColor = false) {
+        FeedContent(
+            visibleArticles = sampleArticles.filter { it.author.contains("Camila") },
+            publicationName = APP_NAME,
+            logoInitial = APP_LOGO_INITIAL,
+            actionText = ACTION_TEXT,
+            tabs = TABS,
+            searchQuery = "Camila",
+            onSearchQueryChange = {},
+            showShortReadsOnly = false,
+            onShortReadsOnlyChange = {},
+            selectedTab = INITIAL_TAB,
+            onTabSelected = {},
+            applauseCount = 3,
+            onApplaud = {}
+        )
+    }
+}
+
+@Preview(showBackground = true, showSystemUi = true)
+@Composable
+fun FeedContentEmptyPreview() {
+    LetMeCoockTheme(dynamicColor = false) {
+        FeedContent(
+            visibleArticles = emptyList(),
+            publicationName = APP_NAME,
+            logoInitial = APP_LOGO_INITIAL,
+            actionText = ACTION_TEXT,
+            tabs = TABS,
+            searchQuery = "asdkjasd",
+            onSearchQueryChange = {},
+            showShortReadsOnly = false,
+            onShortReadsOnlyChange = {},
+            selectedTab = INITIAL_TAB,
+            onTabSelected = {},
+            applauseCount = 0,
+            onApplaud = {}
         )
     }
 }
