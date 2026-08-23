@@ -19,37 +19,34 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.uvg.letmecoock.model.Articulo
+import com.uvg.letmecoock.model.Article
 
-private val ColorTextoPrincipal = Color(0xFF242424)
-private val ColorTextoTenue = Color(0xFF6B6B6B)
+private val PRIMARY_TEXT_COLOR = Color(0xFF242424)
+private val SECONDARY_TEXT_COLOR = Color(0xFF6B6B6B)
 
 /**
- * Un articulo del feed.
+ * A single article card in the feed.
  *
- * Los colores llegan por parametro y no viven en el modelo: un Articulo describe
- * contenido, no apariencia. Quien coloca el componente decide tambien su espaciado,
- * por eso aqui no hay ningun padding propio.
+ * Colors come as parameters and don't live in the model: an Article describes content, not appearance.
+ * The caller decides spacing too, so this component has no internal padding.
  */
 @Composable
-fun ArticuloItem(
-    articulo: Articulo,
-    colorAvatar: Color,
-    colorMiniatura: Color,
+fun ArticleItem(
+    article: Article,
+    avatarColor: Color,
+    thumbnailColor: Color,
     modifier: Modifier = Modifier
 ) {
-    // ===== ROW 1: la fila del articulo completo =====
     Row(
         modifier = modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(16.dp),
         verticalAlignment = Alignment.Top
     ) {
-        // La columna se queda con el espacio que sobra despues de acomodar la miniatura.
         Column(
             modifier = Modifier.weight(1f),
             verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
-            // ===== ROW 2: la fila del autor =====
+            // Author row
             Row(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically
@@ -58,65 +55,63 @@ fun ArticuloItem(
                     modifier = Modifier
                         .size(20.dp)
                         .clip(CircleShape)
-                        .background(colorAvatar)
+                        .background(avatarColor)
                 )
                 Text(
-                    text = articulo.autor,
+                    text = article.author,
                     fontSize = 12.sp,
-                    color = ColorTextoPrincipal
+                    color = PRIMARY_TEXT_COLOR
                 )
             }
 
             Text(
-                text = articulo.titulo,
+                text = article.title,
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Bold,
-                color = ColorTextoPrincipal,
+                color = PRIMARY_TEXT_COLOR,
                 lineHeight = 22.sp,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis
             )
 
             Text(
-                text = articulo.extracto,
+                text = article.excerpt,
                 fontSize = 14.sp,
-                color = ColorTextoTenue,
+                color = SECONDARY_TEXT_COLOR,
                 lineHeight = 18.sp,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis
             )
 
-            // ===== ROW 3: la fila de metadata =====
+            // Metadata row
             Row(
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "${articulo.minutosDeLectura} min de lectura",
+                    text = "${article.readingMinutes} min read",
                     fontSize = 12.sp,
-                    color = ColorTextoTenue
+                    color = SECONDARY_TEXT_COLOR
                 )
-                // El punto separador tambien es una caja de color, no un icono.
                 Box(
                     modifier = Modifier
                         .size(3.dp)
                         .clip(CircleShape)
-                        .background(ColorTextoTenue)
+                        .background(SECONDARY_TEXT_COLOR)
                 )
                 Text(
-                    text = articulo.fecha,
+                    text = article.date,
                     fontSize = 12.sp,
-                    color = ColorTextoTenue
+                    color = SECONDARY_TEXT_COLOR
                 )
             }
         }
 
-        // La miniatura conserva siempre su tamano: no es una imagen, es un Box de color.
         Box(
             modifier = Modifier
                 .size(80.dp)
                 .clip(RoundedCornerShape(4.dp))
-                .background(colorMiniatura)
+                .background(thumbnailColor)
         )
     }
 }

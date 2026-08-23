@@ -1,5 +1,6 @@
 package com.uvg.letmecoock.ui.components
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -13,19 +14,21 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-private val ColorPestanaActiva = Color(0xFF242424)
-private val ColorPestanaInactiva = Color(0xFF9A9A9A)
+private val ACTIVE_TAB_COLOR = Color(0xFF242424)
+private val INACTIVE_TAB_COLOR = Color(0xFF9A9A9A)
 
 /**
- * Fila de pestanas de la publicacion.
+ * Tab bar for the publication.
  *
- * No hay nada seleccionable ni ningun estado: la pestana destacada se ve distinta
- * unicamente por su color y su peso de fuente, y cual es se decide por parametro.
+ * The selected tab looks different only by its color and font weight,
+ * and which one is selected comes as a parameter.
+ * Each tab responds to touch via onTabSelected callback.
  */
 @Composable
-fun FilaDePestanas(
-    pestanas: List<String>,
-    pestanaDestacada: String,
+fun TabBar(
+    tabs: List<String>,
+    selectedTab: String,
+    onTabSelected: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
     Row(
@@ -35,13 +38,14 @@ fun FilaDePestanas(
         horizontalArrangement = Arrangement.spacedBy(24.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        pestanas.forEach { pestana ->
-            val destacada = pestana == pestanaDestacada
+        tabs.forEach { tab ->
+            val isSelected = tab == selectedTab
             Text(
-                text = pestana,
+                text = tab,
                 fontSize = 14.sp,
-                fontWeight = if (destacada) FontWeight.Bold else FontWeight.Normal,
-                color = if (destacada) ColorPestanaActiva else ColorPestanaInactiva
+                fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
+                color = if (isSelected) ACTIVE_TAB_COLOR else INACTIVE_TAB_COLOR,
+                modifier = Modifier.clickable { onTabSelected(tab) }
             )
         }
     }
